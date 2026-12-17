@@ -2,10 +2,10 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = 'my-python-app3'
+        DOCKER_IMAGE = 'trusting_bhaskara'
         IMAGE_TAG = 'latest'
-        CONTAINER_NAME = 'my-python-container'
-        APP_PORT = '5000'
+        CONTAINER_NAME = 'tomcatwebapp7:latest'
+        APP_PORT = '8080'
     }
 
     stages {
