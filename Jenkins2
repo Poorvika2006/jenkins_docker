@@ -1,6 +1,6 @@
 pipeline{
     agent any
-    enivornment{
+    enivronment{
         DOCKER_IMAGE='my-python-app3'
         IMAGE_TAG='latest'
         CONTAINER_NAME='my-python-container'
