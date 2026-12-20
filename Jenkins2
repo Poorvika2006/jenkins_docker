@@ -24,7 +24,7 @@ pipeline{
                     Write-Host "Docker Version:"
                     docker --version
                     Write-Host "Docker Engine:"
-                    docker info --format"{{.ServerVersion}}"
+                    docker info --format "{{.ServerVersion}}"
                     '''
                     }
                 }
@@ -42,13 +42,13 @@ pipeline{
                         echo 'ci/cd pipeline success'
                         echo 'docker image built locally'
                         echo 'application depolyed successfully'
-                        ech 'application URL: http://localhost:5000'
+                        echo 'application URL: http://localhost:5000'
                         }
                         failure{
                             echo 'failed'
                             }
                             always{
-                                'executed'
+                                echo 'executed'
                             }
                         }
                     }
