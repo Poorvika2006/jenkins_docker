@@ -24,6 +24,7 @@ pipeline{
                     docker --version
                     Write-Host "Docker Engine:"
                     docker info --format"{{.ServerVersion}}"
+                    '''
                     }
                 }
             stage('Deploy container'){
