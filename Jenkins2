@@ -20,7 +20,7 @@ pipeline{
             stage('Docker Environment Check'){
             steps{
                 powershell'''
-                    Write-Host"Windows User:"
+                    Write-Host "Windows User:"
                     whoami
                     Write-Host"Docker Version:"docker --version
                     Write-Host"Dockr Engine:"docker info --format{{.ServerVersion}}
