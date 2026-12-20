@@ -1,20 +1,18 @@
 pipeline{
     agent any
     enivornment{
-        DOCKER_IMAGE:"my-python-app-3"
-        IMAGE_TAG:"latest"
-        CONTAINER_NAME:"my-python-container"
-        APP_PORT:5000
+        DOCKER_IMAGE:'my-python-app3'
+        IMAGE_TAG:'latest'
+        CONTAINER_NAME:'my-python-container'
+        APP_PORT:'5000'
         }
-        git branch:'main',
-        url:'https://github.com/Poorvika2006/jenkins_docker.git',
-        credentialsId:'git-token'
-        }
+       
+        
         stages{
         stage('Build Docker Image'){
         steps{
             bat'''
-                docker build -t%DOCKER_IMAGE%:%APP_PORT%
+                docker build -t%DOCKER_IMAGE%:%IMAGE_TAG%
                 }
             }
             stage('Docker Environment Check'){
@@ -22,11 +20,13 @@ pipeline{
                 powershell'''
                     Write-Host "Windows User:"
                     whoami
-                    Write-Host"Docker Version:"docker --version
-                    Write-Host"Dockr Engine:"docker info --format{{.ServerVersion}}
+                    Write-Host "Docker Version:"
+                    docker --version
+                    Write-Host "Docker Engine:"
+                    docker info --format"{{.ServerVersion}}"
                     }
                 }
-            stage('Depoly container'){
+            stage('Deploy container'){
                 steps{
                 bat'''
                     docker stop%CONTAINER_NAME%2>NUL
@@ -46,7 +46,7 @@ pipeline{
                             echo 'failed'
                             }
                             always{
-                                'executed
+                                'executed'
                             }
                         }
                     }
